@@ -12,3 +12,6 @@ override.tf.json
 .terraform/
 .terraform/
 terraform.tfstate*
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate*
