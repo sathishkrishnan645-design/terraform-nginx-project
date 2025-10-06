@@ -1,0 +1,13 @@
+document.addEventListener("DOMContentLoaded", function(){
+  let counter = 0;
+  const el = document.getElementById("counter");
+  document.getElementById("inc").addEventListener("click", function(){
+    counter++;
+    el.innerText = counter;
+  });
+  document.getElementById("dec").addEventListener("click", function(){
+    counter--;
+    el.innerText = counter;
+  });
+});
+

@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>INCREMENTAL / DECREMENTAL COUNTER</title>
+  <script src="counter.js"></script>
+</head>
+<body>
+  <h1>INCREMENTAL / DECREMENTAL COUNTER</h1>
+  <div id="counter">0</div>
+  <button id="inc">Increment</button>
+  <button id="dec">Decrement</button>
+</body>
+</html>
+

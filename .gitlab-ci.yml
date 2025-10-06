@@ -1,0 +1,56 @@
+stages:
+
+* validate
+* plan
+* apply
+* destroy
+
+variables:
+TF_ROOT: terraform-nginx-project
+TF_IN_AUTOMATION: "true"
+
+before_script:
+
+* cd $TF_ROOT
+* terraform --version
+
+validate:
+stage: validate
+script:
+- terraform init -input=false
+- terraform fmt -check
+- terraform validate
+only:
+- merge_requests
+- main
+
+plan:
+stage: plan
+script:
+- terraform init -input=false
+- terraform plan -input=false -out=tfplan
+artifacts:
+paths:
+- $TF_ROOT/tfplan
+only:
+- merge_requests
+- main
+
+apply:
+stage: apply
+script:
+- terraform init -input=false
+- terraform apply -auto-approve tfplan
+only:
+- main
+when: manual
+
+destroy:
+stage: destroy
+script:
+- terraform init -input=false
+- terraform destroy -auto-approve
+when: manual
+only:
+- main
+
